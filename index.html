@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Login</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0b1020;
+      color: white;
+    }
+
+    /* Animated background */
+    .background {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, #6c4cff55, transparent 30%),
+        radial-gradient(circle at 80% 70%, #00d9ff44, transparent 30%),
+        linear-gradient(135deg, #080b16, #111936);
+      z-index: -2;
+    }
+
+    .blob {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+
+    .blob.one {
+      background: #7c3aed;
+      top: -100px;
+      left: -100px;
+    }
+
+    .blob.two {
+      background: #06b6d4;
+      right: -100px;
+      bottom: -100px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(60px, -40px) scale(1.2);
+      }
+    }
+
+    /* Login card */
+    .login-card {
+      width: 400px;
+      max-width: 90%;
+      padding: 42px 35px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.45);
+      animation: appear 0.8s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      box-shadow: 0 10px 30px #7c3aed55;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #a9b0c3;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    /* Input */
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      height: 55px;
+      padding: 0 45px 0 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      outline: none;
+      background: rgba(255,255,255,0.06);
+      color: white;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .input-group input::placeholder {
+      color: #8d94a8;
+    }
+
+    .input-group input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin: 5px 0 25px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #b8bfce;
+    }
+
+    .remember input {
+      accent-color: #8b5cf6;
+    }
+
+    .forgot {
+      color: #a78bfa;
+      text-decoration: none;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+    }
+
+    /* Button */
+    .login-btn {
+      width: 100%;
+      height: 55px;
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      box-shadow: 0 12px 30px rgba(124,58,237,0.3);
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(124,58,237,0.45);
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 25px 0;
+      color: #777f93;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Social buttons */
+    .social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social button {
+      flex: 1;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .social button:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .signup {
+      text-align: center;
+      margin-top: 25px;
+      color: #9299aa;
+      font-size: 14px;
+    }
+
+    .signup a {
+      color: #a78bfa;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Error message */
+    .error {
+      color: #fb7185;
+      font-size: 12px;
+      margin-top: -12px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 35px 22px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+  </div>
+
+  <div class="login-card">
+
+    <div class="logo">L</div>
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Login to continue to your account</p>
+
+    <form id="loginForm">
+
+      <div class="input-group">
+        <input
+          type="email"
+          id="email"
+          placeholder="Email address"
+          autocomplete="email"
+        >
+        <span class="input-icon">✉</span>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="current-password"
+        >
+        <span class="input-icon" id="togglePassword">👁</span>
+      </div>
+
+      <div class="error" id="error">
+        Please enter a valid email and password.
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox">
+          Remember me
+        </label>
+
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">
+        Sign In
+      </button>
+
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <div class="social">
+      <button type="button">Google</button>
+      <button type="button">GitHub</button>
+    </div>
+
+    <p class="signup">
+      Don't have an account?
+      <a href="#">Create account</a>
+    </p>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const error = document.getElementById("error");
+    const togglePassword = document.getElementById("togglePassword");
+
+    // Password visibility
+    togglePassword.addEventListener("click", () => {
+      const type =
+        password.getAttribute("type") === "password"
+          ? "text"
+          : "password";
+
+      password.setAttribute("type", type);
+      togglePassword.textContent =
+        type === "password" ? "👁" : "🙈";
+    });
+
+    // Form validation
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const emailValue = email.value.trim();
+      const passwordValue = password.value.trim();
+
+      const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(emailValue) || passwordValue.length < 6) {
+        error.style.display = "block";
+        return;
+      }
+
+      error.style.display = "none";
+
+      // Demo login
+      const button = document.querySelector(".login-btn");
+      button.textContent = "Signing in...";
+      button.disabled = true;
+
+      setTimeout(() => {
+        alert("Login successful!");
+        button.textContent = "Sign In";
+        button.disabled = false;
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>
